@@ -1,0 +1,20 @@
+[project]
+name = "robot-willy"
+version = "0.1.0"
+description = "PID Controller with Anti-Windup for Robotics"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff"
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
