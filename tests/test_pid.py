@@ -33,3 +33,27 @@ def test_pid_rejects_zero_dt():
 
     with pytest.raises(ValueError):
         pid.compute(measurement=5.0, dt=0)
+
+def test_pid_anti_windup():
+    pid = PIDController(
+        kp=0.0,
+        ki=1.0,
+        kd=0.0,
+        setpoint=100.0,
+        integral_limit=2.0,
+    )
+
+    output = pid.compute(measurement=0.0, dt=1.0)
+
+    assert output == 2.0
+    assert pid.integral == 2.0
+
+
+def test_pid_rejects_invalid_integral_limit():
+    with pytest.raises(ValueError):
+        PIDController(
+            kp=1.0,
+            ki=1.0,
+            kd=1.0,
+            integral_limit=0,
+        )
